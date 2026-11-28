@@ -121,7 +121,7 @@ local function cmp_config()
             { name = "nvim_lua" },
             { name = "vsnip" }, -- For vsnip users.
             -- { name = 'crates' },
-            { name = "codeium" },
+            -- { name = "codeium" },
             -- { name = 'luasnip' }, -- For luasnip users.
             -- { name = 'ultisnips' }, -- For ultisnips users.
             -- { name = 'snippy' }, -- For snippy users.
@@ -430,16 +430,16 @@ local crates = {
     end,
 }
 
-local codeium = {
-    "Exafunction/windsurf.nvim",
-    dependencies = {
-        "nvim-lua/plenary.nvim",
-        "hrsh7th/nvim-cmp",
-    },
-    config = function()
-        require("codeium").setup({})
-    end,
-}
+-- local codeium = {
+--     "Exafunction/windsurf.nvim",
+--     dependencies = {
+--         "nvim-lua/plenary.nvim",
+--         "hrsh7th/nvim-cmp",
+--     },
+--     config = function()
+--         require("codeium").setup({})
+--     end,
+-- }
 
 local nvim_cmp = {
     "hrsh7th/nvim-cmp",
@@ -469,5 +469,5 @@ return {
     neodev,
     -- plenary,
     nvim_cmp,
-    codeium,
+    -- codeium,
 }
