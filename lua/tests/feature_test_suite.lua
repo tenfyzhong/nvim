@@ -559,4 +559,34 @@ function TestSetupShNoexpandtabAutocmdHandlesFutureShBuffers()
     lu.assertTrue(_G.vim.bo[3].expandtab, "Future non-sh buffer should keep expandtab")
 end
 
+local function load_options(modifiable)
+    local previous_vim = _G.vim
+    local options = { modifiable = modifiable, fileencoding = "" }
+    local list_option = { append = function() end, remove = function() end }
+    _G.vim = {
+        o = options,
+        bo = options,
+        opt = setmetatable({}, {
+            __index = function()
+                return list_option
+            end,
+        }),
+        diagnostic = { config = function() end },
+    }
+    local ok, err = pcall(dofile, "opt.lua")
+    _G.vim = previous_vim
+    lu.assertTrue(ok, err)
+    return options
+end
+
+function TestFileEncodingWithNonmodifiableBuffer()
+    local options = load_options(false)
+    lu.assertFalse(options.modifiable)
+    lu.assertEquals(options.fileencoding, "")
+end
+
+function TestFileEncodingWithModifiableBuffer()
+    lu.assertEquals(load_options(true).fileencoding, "utf-8")
+end
+
 os.exit(lu.LuaUnit.run())
