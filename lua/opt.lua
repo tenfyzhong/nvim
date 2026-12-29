@@ -8,7 +8,9 @@ vim.o.cindent = true
 vim.opt.cinoptions:append({ ":0", "l1", "g0", "N-s", "(0", "w1", "W4", "j1", "J1" })
 vim.o.foldlevelstart = 99
 vim.o.encoding = "utf-8"
-vim.o.fileencoding = "utf-8"
+if vim.bo.modifiable then
+  vim.o.fileencoding = "utf-8"
+end
 vim.opt.fileencodings = { "utf-8", "gbk", "gb2312", "cp936", "usc-bom", "euc-jp", "gb18030" }
 vim.o.mouse = ""
 vim.o.wrap = true
